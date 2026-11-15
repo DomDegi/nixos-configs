@@ -50,6 +50,11 @@
           # Claude Code (login token, settings, session history)
           ".claude"
 
+          # Antigravity IDE: user data/login, extensions, agent state (~/.gemini)
+          ".config/Antigravity IDE"
+          ".antigravity-ide"
+          ".gemini"
+
           # Application State
           ".config/mozilla"
           ".config/spotify"

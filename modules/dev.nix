@@ -1,4 +1,4 @@
-# Development tooling: docker, git, gh (GitHub CLI), direnv, nix-ld, micro ($EDITOR), compilers, search tools.
+# Development tooling: docker, git, gh (GitHub CLI), direnv, nix-ld, micro ($EDITOR), compilers, search tools, AI coding agents (claude-code, Antigravity IDE).
 {
   flake.modules.nixos.dev = {
     virtualisation.docker.enable = true;
@@ -16,6 +16,7 @@
       jq
       gcc
       claude-code
+      antigravity-ide # Google's agent-first IDE (VS Code fork, Gemini); state persisted
       micro # nano-style terminal editor: Ctrl+S save, Ctrl+Q quit
     ];
 
