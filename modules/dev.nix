@@ -16,7 +16,7 @@
       jq
       gcc
       claude-code
-      antigravity-ide # Google's agent-first IDE (VS Code fork, Gemini); state persisted
+      antigravity-cli
       micro # nano-style terminal editor: Ctrl+S save, Ctrl+Q quit
     ];
 

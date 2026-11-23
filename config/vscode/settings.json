@@ -11,9 +11,8 @@
     "r.lsp.path": "R",
     "r.lsp.args": ["--quiet", "--slave", "-e", "languageserver::run()"],
     "r.plot.useHttpgd": true,
-    "workbench.colorTheme": "Catppuccin Latte",
+    "workbench.colorTheme": "Dark Modern",
     "editor.minimap.enabled": false,
-    "chat.disableAIFeatures": true,
 
     "latex-workshop.latex.autoBuild.run": "onSave",
     "latex-workshop.view.pdf.viewer": "tab",

@@ -65,6 +65,8 @@
           ".config/webeep-sync"
           ".config/pulse" # PulseAudio/PipeWire auth cookie
           ".config/gh" # GitHub CLI auth (hosts.yml)
+          ".config/remmina" # Remmina RDP preferences
+          ".local/share/remmina" # Remmina saved VM profiles
 
           ".cache/noctalia"
           ".cache/spotify"

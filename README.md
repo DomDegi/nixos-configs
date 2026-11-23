@@ -44,9 +44,9 @@ config/                      # raw configs, symlinked out-of-store (see below)
 modules/                     # one feature per file — auto-imported
   hosts/nixos.nix  home-manager.nix  persistence.nix  ephemeral-root.nix
   secrets.nix  users.nix  boot.nix  nix.nix  locale.nix  network.nix
-  nvidia.nix  audio.nix  bluetooth-airpods.nix  battery-conserve.nix
+  nvidia.nix  audio.nix  bluetooth-airpods.nix  battery-conserve.nix  power-profile.nix
   claude-usage.nix  display-mode.nix  niri.nix  greeter.nix  theming.nix  terminal.nix
-  power-flow.nix  dev.nix  documents.nix  desktop-apps.nix  default-apps.nix  thunar.nix
+  power-flow.nix  dev.nix  deib-vm.nix  documents.nix  desktop-apps.nix  default-apps.nix  thunar.nix
   firefox.nix  vscode.nix  zed.nix  noctalia.nix  wallpaper.nix
 ```
 

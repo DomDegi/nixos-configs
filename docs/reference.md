@@ -74,6 +74,15 @@ Editors: Zed is the default for code/text (fast to open), VS Code for
 notebooks, R, LaTeX and Typst (live preview); the other editors are
 pre-listed in every "Open With" menu so they're one click away.
 
+## `deib-vm.nix`
+
+*Contributes to: homeManager nixos*
+
+PoliMi DEIB VPN (GlobalProtect SAML via openconnect + gp-saml-gui) and
+Remote Desktop (Remmina) for accessing the DEIB Vivado VM (10.79.6.135).
+Helpers: `deib-vpn` (pass `--portal` if gateway mode needs portal redirect),
+`deib-rdp` (opens Remmina RDP to the VM).
+
 ## `desktop-apps.nix`
 
 *Contributes to: homeManager*
@@ -234,6 +243,33 @@ Only the battery is metered on this laptop (ADP0 exposes just `online`),
 so the widget shows the battery's net flow; with the charger in and the
 battery idle (full / conservation cap) it just shows "AC". It reads the
 world-readable sysfs files directly — no script, no permissions.
+
+## `power-profile.nix`
+
+*Contributes to: nixos*
+
+Windows-style Energy Saver via TLP + tlp-pd, completely independent of
+Lenovo's hardware Fn+Q modes (`platform_profile` is left untouched).
+
+Switches automatically when the charger is plugged/unplugged:
+  - AC  -> Energy Saver OFF (`balance_performance` EPP, CPU boost on)
+  - BAT -> Energy Saver ON  (`power` EPP, CPU boost off, Wi-Fi/audio/PCIe
+            power saving)
+Manual override anytime without sudo (polkit allow_active=yes):
+  `power-save on | off | toggle | status`
+
+Caveats for this Lenovo Legion 5:
+- `PLATFORM_PROFILE_ON_{AC,BAT,SAV}` are explicitly set to `""` to override
+  TLP's defaults.conf so TLP never touches `/sys/firmware/acpi/platform_profile`
+  and `Fn+Q` stays 100% independent.
+- `services.dbus.packages` must include `pkgs.tlp-pd` so dbus loads its
+  system-bus policy/service files (nixpkgs' tlp.nix currently omits it).
+- TLP disables `systemd-rfkill`, so `DEVICES_TO_ENABLE_ON_STARTUP` explicitly
+  unblocks `bluetooth` and `wifi` on boot (otherwise hci0 stays soft-blocked).
+- `STOP_CHARGE_THRESH_BAT0` is deliberately unset so `battery-conserve.nix`
+  keeps owning the Lenovo 60% conservation mode without interference.
+- `nvidia` stays in `RUNTIME_PM_DRIVER_DENYLIST` so the dGPU stays under its
+  own fine-grained power management (`modules/nvidia.nix`).
 
 ## `secrets.nix`
 
