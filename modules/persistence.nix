@@ -67,6 +67,7 @@
           ".config/gh" # GitHub CLI auth (hosts.yml)
           ".config/remmina" # Remmina RDP preferences
           ".local/share/remmina" # Remmina saved VM profiles
+          ".local/share/Trascrittore" # Trascrivi Lezioni cache, quota & preferences
 
           ".cache/noctalia"
           ".cache/spotify"

@@ -44,6 +44,12 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Trascrivi Lezioni (local checkout; switch to github:GiorgioAlo/lecture-transcriber once PRs merge)
+    lecture-transcriber = {
+      url = "path:/home/domdegi/projects/lecture-transcriber";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
