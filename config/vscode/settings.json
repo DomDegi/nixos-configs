@@ -8,6 +8,7 @@
     "git.autofetch": true,
     "r.rterm.linux": "/usr/bin/env",
     "r.rterm.option": ["R", "--no-save", "--no-restore"],
+    "r.lsp.enabled": false,
     "r.lsp.path": "R",
     "r.lsp.args": ["--quiet", "--slave", "-e", "languageserver::run()"],
     "r.plot.useHttpgd": true,
@@ -21,5 +22,8 @@
 
     "tinymist.serverPath": "/etc/profiles/per-user/domdegi/bin/tinymist",
     "tinymist.exportPdf": "onSave",
-    "tinymist.formatterMode": "typstyle"
+    "tinymist.formatterMode": "typstyle",
+    "mdb.mcp.server": "autoStartEnabled",
+
+    "rust-analyzer.server.path": "rust-analyzer"
 }
