@@ -34,6 +34,9 @@
     # this — bump the rev here deliberately, then re-check the 5 plugins
     # under config/noctalia/plugins/ still work (plugin_api version,
     # ~/.local/share/noctalia/plugins/ layout, IPC command names).
+    # Keep `inputs.nixpkgs.follows = "nixpkgs"` so noctalia links against the
+    # same glibc as `/run/opengl-driver` (Mesa); otherwise dlopen of Mesa's
+    # EGL driver fails with `GLIBC_2.xx not found` / `eglGetDisplay failed`.
     noctalia = {
       url = "github:noctalia-dev/noctalia/c7abdb8e72b1a80bd6f1d8e096b0a93eeb0b32ff";
       inputs.nixpkgs.follows = "nixpkgs";

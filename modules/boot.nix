@@ -6,7 +6,9 @@
       enable = true;
       efiSupport = true;
       device = "nodev";
-      useOSProber = true;
+      # Windows is already declared via extraEntries below; disabling os-prober
+      # avoids scanning NTFS partitions on every nixos-rebuild switch.
+      useOSProber = false;
       # --- Manual Windows Boot Entry ---
       extraEntries = ''
         menuentry "Windows" {
